@@ -1,0 +1,19 @@
+labor_category,direct_rate_usd,verified,notes
+Project Manager,55,no,ESTIMATE: direct hourly pay to the person (1099 or W-2 base). Confirm each rate and set verified=yes.
+Business Analyst,50,no,ESTIMATE
+Software Developer,60,no,ESTIMATE
+Web Developer,45,no,ESTIMATE
+UX/UI Designer,50,no,ESTIMATE
+Data Engineer,65,no,ESTIMATE
+Data Analyst,45,no,ESTIMATE
+Data Scientist/ML Engineer,70,no,ESTIMATE
+AI/Automation Engineer,70,no,ESTIMATE
+Cloud/DevOps Engineer,65,no,ESTIMATE
+Salesforce Consultant,75,no,ESTIMATE (bench: Joe Jamjom)
+CRM Consultant,45,no,ESTIMATE
+IoT/Controls Engineer,60,no,ESTIMATE
+Cybersecurity Analyst,70,no,ESTIMATE (usually a teaming partner)
+QA Tester,40,no,ESTIMATE
+Technical Trainer,45,no,ESTIMATE
+Help Desk Specialist,30,no,ESTIMATE
+Digital Marketing Specialist,40,no,ESTIMATE

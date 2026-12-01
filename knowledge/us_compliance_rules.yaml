@@ -1,0 +1,245 @@
+# US federal, Florida and local procurement rules checked by the Compliance & Eligibility Officer.
+# applies_when keys (all given keys must hold):
+#   always: true
+#   sectors: [federal, state, local, education, private]   buyer sector of the tender
+#   routes: [PRIME, PRIME_WITH_SUB, SUBCONTRACTOR]
+#   florida: true            buyer or place of performance is in Florida
+#   set_aside_program: true  the set-aside needs a certification (8(a), WOSB, HUBZone, SDVOSB...)
+#   small_business_set_aside: true
+#   dod: true                Department of Defense buyer
+#   text_any: [...]          any of these words in the tender title/text (case-insensitive)
+# owner: COMPANY (ADAM Data Services / Raya Digital), TEAMING_PARTNER, BUYER
+# profile_key: dotted path in company_profile.yaml that proves the rule is met ("yes"/"active"/a value without [FILL])
+# verify: true -> wording must be confirmed against the actual solicitation or regulation.
+rules:
+  - id: US-01
+    title: "Active SAM.gov registration with a UEI"
+    description: "Federal awards need an active SAM.gov entity registration (FAR 4.1102). Registration is free; allow 2-4 weeks. Many state and local buyers also ask for a UEI."
+    applies_when: {sectors: [federal], routes: [PRIME, PRIME_WITH_SUB]}
+    owner: COMPANY
+    blocking: true
+    profile_key: company.registrations.sam_status
+    met_values: [active]
+    evidence_needed: "SAM.gov registration status 'Active' and the UEI"
+    source: "FAR 4.1102; FAR 52.204-7"
+  - id: US-02
+    title: "CAGE code"
+    description: "A CAGE code is assigned during SAM registration and is required on federal offers."
+    applies_when: {sectors: [federal], routes: [PRIME, PRIME_WITH_SUB]}
+    owner: COMPANY
+    blocking: false
+    profile_key: company.registrations.cage_code
+    evidence_needed: "CAGE code from SAM.gov"
+  - id: US-03
+    title: "Representations and certifications completed in SAM"
+    description: "FAR 52.204-8 / 52.212-3 reps and certs, including covered telecommunications (52.204-24/26) and size status for the NAICS code."
+    applies_when: {sectors: [federal], routes: [PRIME, PRIME_WITH_SUB]}
+    owner: COMPANY
+    blocking: true
+    profile_key: company.registrations.small_business_self_certified
+    met_values: ["yes"]
+    evidence_needed: "SAM reps and certs page; small business size for the solicitation NAICS"
+    source: "FAR 52.204-8, 52.212-3, 52.204-24, 52.204-26"
+  - id: US-04
+    title: "Small business size under the NAICS size standard"
+    description: "With $0 receipts and 0 employees the company is small under every IT NAICS size standard. It must self-certify in SAM for the solicitation's NAICS."
+    applies_when: {small_business_set_aside: true}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "SAM size representation for the solicitation NAICS"
+    source: "13 CFR 121; SBA size standards table"
+    verify: true
+  - id: US-05
+    title: "Set-aside needs a certification the company does not hold"
+    description: "8(a), WOSB/EDWOSB, HUBZone, SDVOSB and VOSB set-asides need that SBA/VA certification. Without it the company cannot be the prime; it can only subcontract to a certified prime."
+    applies_when: {set_aside_program: true, routes: [PRIME, PRIME_WITH_SUB]}
+    owner: COMPANY
+    blocking: true
+    evidence_needed: "Certification letter, or switch to the SUBCONTRACTOR route"
+    source: "FAR 19.8, 19.13, 19.14, 19.15"
+  - id: US-06
+    title: "Limitations on subcontracting (small business set-aside prime)"
+    description: "On a set-aside services contract the prime may not pay more than 50% of the amount paid to it to subcontractors that are not similarly situated. Keep partner work at or below half."
+    applies_when: {small_business_set_aside: true, routes: [PRIME, PRIME_WITH_SUB]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Staffing plan showing the company's share of the work"
+    source: "FAR 52.219-14; 13 CFR 125.6"
+    verify: true
+  - id: US-07
+    title: "Past performance: none on record"
+    description: "The company has no prior contracts. Under FAR 15.305(a)(2)(iv) an offeror with no relevant past performance may not be evaluated favorably or unfavorably (neutral). Answer with key personnel experience and, where allowed, a teaming partner's past performance. Never present website portfolio items as past performance."
+    applies_when: {always: true}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Key personnel resumes; teaming partner past performance (with consent); a statement of no past performance"
+    source: "FAR 15.305(a)(2)(iv); FAR 13.106-2"
+    verify: true
+  - id: US-08
+    title: "Minimum past performance or experience required by the solicitation"
+    description: "The tender asks for a minimum number of prior contracts, years in business or references. The company cannot meet this alone."
+    applies_when: {text_any: ["minimum of three", "minimum of 3", "at least three", "at least 3 ", "three (3) references", "3 references", "years in business", "similar contracts", "prior contracts of similar", "past performance references", "client references"], routes: [PRIME, PRIME_WITH_SUB]}
+    owner: COMPANY
+    blocking: true
+    evidence_needed: "References that meet the minimum, or team with a prime that has them"
+    verify: true
+  - id: US-09
+    title: "Security clearance or facility clearance"
+    description: "Work needing Secret/Top Secret personnel or a facility clearance (FCL) cannot be done without them."
+    applies_when: {text_any: ["secret clearance", "top secret", "ts/sci", "facility clearance", "dd 254", "dd-254", "security clearance", "public trust"]}
+    owner: COMPANY
+    blocking: true
+    evidence_needed: "Cleared staff and FCL, or a cleared prime"
+  - id: US-10
+    title: "DoD cybersecurity: NIST SP 800-171 and CMMC"
+    description: "DoD contracts handling controlled unclassified information need DFARS 252.204-7012 compliance, an SPRS score and, under DFARS 252.204-7021, the required CMMC level."
+    applies_when: {dod: true}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "NIST 800-171 self-assessment score posted in SPRS; CMMC status"
+    source: "DFARS 252.204-7012, -7019, -7020, -7021"
+    verify: true
+  - id: US-11
+    title: "FedRAMP for cloud services that hold federal data"
+    description: "A cloud service (SaaS/PaaS) that stores federal data generally needs a FedRAMP authorization. Use an already authorized platform (AWS GovCloud, Azure Government) instead of your own SaaS."
+    applies_when: {sectors: [federal], text_any: ["saas", "software as a service", "hosted solution", "cloud-based solution", "fedramp", "cloud service"]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Name the FedRAMP-authorized hosting platform in the technical proposal"
+    verify: true
+  - id: US-12
+    title: "Accessibility: Section 508 / WCAG 2.1 AA"
+    description: "Federal ICT must meet Section 508; most Florida and local buyers require WCAG 2.1 AA (ADA Title II web rule). Provide an Accessibility Conformance Report (VPAT) for websites and apps."
+    applies_when: {text_any: ["website", "web site", "portal", "application", "app", "508", "wcag", "accessib", "ada "]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "WCAG 2.1 AA build commitment; VPAT/ACR for the delivered product"
+    source: "29 U.S.C. 794d; 28 CFR 35 subpart H"
+  - id: US-13
+    title: "Certificate of insurance"
+    description: "State, local and many private buyers require general liability, professional liability (E&O), and often cyber liability and workers' compensation before award."
+    applies_when: {sectors: [state, local, education, private]}
+    owner: COMPANY
+    blocking: false
+    profile_key: company.insurance.general_liability
+    evidence_needed: "Certificate of insurance naming the buyer as additional insured, with the limits the tender asks for"
+    verify: true
+  - id: US-14
+    title: "MyFloridaMarketPlace vendor registration"
+    description: "State of Florida agencies can only issue purchase orders to vendors registered in MFMP. A transaction fee applies to state POs."
+    applies_when: {sectors: [state], florida: true}
+    owner: COMPANY
+    blocking: false
+    profile_key: company.registrations.mfmp_vendor
+    met_values: ["yes"]
+    evidence_needed: "MFMP vendor registration"
+    source: "Rule 60A-1.030, F.A.C.; F.S. 287.057"
+    verify: true
+  - id: US-15
+    title: "Florida Substitute W-9"
+    description: "Vendors paid by the State of Florida must file the Substitute W-9 on the Florida vendor website."
+    applies_when: {sectors: [state], florida: true}
+    owner: COMPANY
+    blocking: false
+    profile_key: company.registrations.florida_substitute_w9
+    met_values: ["yes"]
+    evidence_needed: "Substitute W-9 confirmation"
+  - id: US-16
+    title: "E-Verify for Florida public contracts"
+    description: "Contractors of Florida public employers must register with and use E-Verify for new employees, and get an affidavit from subcontractors."
+    applies_when: {sectors: [state, local, education], florida: true}
+    owner: COMPANY
+    blocking: false
+    profile_key: company.registrations.e_verify
+    met_values: ["yes"]
+    evidence_needed: "E-Verify MOU / company ID number; subcontractor affidavits"
+    source: "F.S. 448.095"
+    verify: true
+  - id: US-17
+    title: "Florida vendor certifications and affidavits"
+    description: "Typical Florida forms: Public Entity Crimes statement, Scrutinized Companies certification, Drug-Free Workplace, conflict of interest, and the foreign-country-of-concern affidavit when the work gives access to personal identifying information."
+    applies_when: {sectors: [state, local, education], florida: true}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Signed forms from the solicitation package (some must be notarized)"
+    source: "F.S. 287.133, 287.135, 287.087, 287.138"
+    verify: true
+  - id: US-18
+    title: "Active Florida LLC (Sunbiz annual report)"
+    description: "The LLC must be Active on Sunbiz. The annual report is due between January 1 and May 1 every year."
+    applies_when: {always: true}
+    owner: COMPANY
+    blocking: true
+    profile_key: company.sunbiz_status
+    evidence_needed: "Sunbiz detail page showing status Active"
+    verify: true
+  - id: US-19
+    title: "Local business tax receipt"
+    description: "City of Tampa / Hillsborough County local business tax receipts renew every October 1. Local buyers often ask for a copy."
+    applies_when: {sectors: [local, education], florida: true}
+    owner: COMPANY
+    blocking: false
+    profile_key: company.registrations.local_business_tax_receipt
+    evidence_needed: "Current local business tax receipt"
+    verify: true
+  - id: US-20
+    title: "Local small business programs (Tampa SLBE, Hillsborough SBE)"
+    description: "Certified local small businesses get preference points, set-aside contracts or count toward primes' participation goals. Strong entry route for a new firm."
+    applies_when: {sectors: [local, education], florida: true}
+    owner: COMPANY
+    blocking: false
+    profile_key: company.registrations.tampa_slbe
+    evidence_needed: "Certification letter"
+    verify: true
+  - id: US-21
+    title: "Bid, payment or performance bond"
+    description: "The tender asks for a bond. Rare for IT services; needs a surety relationship."
+    applies_when: {text_any: ["bid bond", "bid guarantee", "performance bond", "payment bond", "surety"]}
+    owner: COMPANY
+    blocking: true
+    evidence_needed: "Surety bond in the required amount"
+  - id: US-22
+    title: "Key personnel resumes and letters of commitment"
+    description: "Every person named in the bid needs a resume and, for bench or new hires, a signed letter of commitment."
+    applies_when: {routes: [PRIME, PRIME_WITH_SUB, SUBCONTRACTOR]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Resumes in the tender's format; signed letters of commitment"
+  - id: US-23
+    title: "Teaming agreement with the prime or subcontractor"
+    description: "A teaming agreement (and NDA) sets the work share, rates and exclusivity before the proposal."
+    applies_when: {routes: [PRIME_WITH_SUB, SUBCONTRACTOR]}
+    owner: TEAMING_PARTNER
+    blocking: true
+    evidence_needed: "Signed teaming agreement"
+  - id: US-24
+    title: "TCPA and carrier rules for SMS work"
+    description: "SMS and voice outreach must follow the TCPA (consent, opt-out) and carrier A2P 10DLC registration."
+    applies_when: {text_any: ["sms", "text message", "texting", "mass notification", "robocall", "outbound call"]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Consent and opt-out process; 10DLC brand and campaign registration"
+    source: "47 U.S.C. 227; CTIA messaging principles"
+  - id: US-25
+    title: "Regulated data: HIPAA, CJIS, FERPA, IRS 1075"
+    description: "Health, criminal justice, student or federal tax data need the matching safeguards (HIPAA BAA, CJIS Security Policy and fingerprinting, FERPA, IRS Pub 1075)."
+    applies_when: {text_any: ["hipaa", "protected health", "phi", "cjis", "criminal justice", "law enforcement", "ferpa", "student records", "publication 1075", "federal tax information"]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Signed BAA / CJIS addendum / data security plan"
+    verify: true
+  - id: US-26
+    title: "Private-sector vendor onboarding"
+    description: "Private buyers usually need a W-9, certificate of insurance, signed MSA/NDA and sometimes a security questionnaire."
+    applies_when: {sectors: [private]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "W-9; certificate of insurance; MSA review"
+  - id: US-27
+    title: "Responding to a Sources Sought / RFI"
+    description: "Market research notice: no award is made. A short capability response tells the agency that capable small businesses exist, which is how set-asides are created."
+    applies_when: {text_any: ["sources sought", "request for information", "rfi", "market research", "capability statement"]}
+    owner: COMPANY
+    blocking: false
+    evidence_needed: "Capability statement and answers to the notice's questions"
+    source: "FAR 10.002; FAR 19.502-2"

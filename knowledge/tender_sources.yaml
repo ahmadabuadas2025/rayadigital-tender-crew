@@ -1,0 +1,25 @@
+# Where opportunities come from. Read-only: public APIs and pages only, no logins, no form posts.
+search_terms: ["website", "web development", "data analytics", "dashboard", "data engineering", "artificial intelligence",
+               "chatbot", "CRM", "Salesforce", "cloud migration", "software development", "IT consulting", "automation"]
+sources:
+  - {id: sam, name: "SAM.gov Contract Opportunities", url: "https://sam.gov/search/?index=opp", type: api, access: "free API key", auto: true,
+     notes: "All federal notices over $25,000. Searched by NAICS through the public API (SAM_API_KEY). Register the company in SAM first."}
+  - {id: mfmp, name: "MyFloridaMarketPlace Vendor Bid System", url: "https://vendor.myfloridamarketplace.com/search/bids", type: api, access: public, auto: true,
+     notes: "All State of Florida agency bids (ITB, ITN, RFP, RFI). Read through the portal's public search."}
+  - {id: usaspending, name: "USAspending.gov awards", url: "https://www.usaspending.gov", type: api, access: public, auto: true,
+     notes: "Past federal IT awards in Florida: which agencies buy and which primes win (teaming targets)."}
+  - {id: gsa_calc, name: "GSA CALC labor rates", url: "https://buy.gsa.gov/pricing/", type: api, access: public, auto: true,
+     notes: "Ceiling hourly rates on GSA schedules; used to check that our rates are competitive."}
+  - {id: web, name: "Web search (Serper)", url: "https://serper.dev", type: api, access: "free API key", auto: true,
+     notes: "City, county, school district, nonprofit and private RFPs. SERPER_API_KEY."}
+  - {id: subnet, name: "SBA SubNet", url: "https://subnet.sba.gov", type: portal, access: public, auto: false,
+     notes: "Subcontracting opportunities posted by federal primes. Best route with no past performance."}
+  - {id: demandstar, name: "DemandStar", url: "https://www.demandstar.com", type: portal, access: login, auto: false,
+     notes: "Many Florida cities, counties and schools. Vendor 2570699 is registered; set up free agency alerts."}
+  - {id: tampa, name: "City of Tampa Purchasing", url: "https://www.tampa.gov/purchasing", type: buyer_site, access: public, auto: false}
+  - {id: hillsborough, name: "Hillsborough County Procurement Services", url: "https://hcfl.gov/businesses/doing-business-with-hillsborough-county", type: buyer_site, access: public, auto: false}
+  - {id: hcps, name: "Hillsborough County Public Schools Procurement", url: "https://www.hillsboroughschools.org/procurement", type: buyer_site, access: public, auto: false}
+  - {id: usf, name: "USF Procurement Services", url: "https://www.usf.edu/business-finance/purchasing/", type: buyer_site, access: public, auto: false}
+  - {id: apex, name: "Florida APEX Accelerator (free government contracting help)", url: "https://www.apexaccelerators.us", type: help, access: public, auto: false,
+     notes: "Free one-on-one counselling: SAM registration, bid reviews, matchmaking with primes."}
+  - {id: inbox, name: "Inbox folder", url: "tenders/inbox/", type: portal, access: public, auto: true, notes: "Files a person drops in."}

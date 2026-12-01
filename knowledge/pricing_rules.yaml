@@ -1,0 +1,27 @@
+# Pricing formula inputs for IT services. The PricingCalculatorTool is the ONLY source of numbers.
+# Rates in labor_rates.csv are direct pay. The calculator builds a fully burdened, fee-bearing rate:
+#   price/hour = direct x (1 + fringe) x (1 + overhead) x (1 + G&A) x (1 + fee)
+# Items marked [VERIFY] must be confirmed (ideally with an accountant) before real bids.
+currency: USD
+labor:
+  fringe_percent: 0          # 1099 contractors: 0. W-2 staff: ~25-30% (payroll tax, benefits) [VERIFY]
+  overhead_percent: 10       # tools, software licences, home office, insurance share [VERIFY]
+  ga_percent: 8              # general and administrative: accounting, SAM upkeep, bid costs [VERIFY]
+  fee_percent: 12            # profit on cost; the bid's margin
+  min_fee_percent: 6         # below this -> flag
+odc:                         # other direct costs, passed through with G&A only (no fee)
+  travel_per_trip_usd: 1200  # out-of-state trip (air, hotel, per diem) [VERIFY vs GSA per diem]
+  local_trip_usd: 75         # Tampa Bay area visit (mileage)
+  hosting_per_month_usd: 40  # cloud hosting/tooling for a small site or app [VERIFY]
+fees:
+  mfmp_transaction_fee_percent: 1.0   # MyFloridaMarketPlace vendor transaction fee on state POs [VERIFY current rate]
+  apply_mfmp_fee_when: [state]
+market_check:
+  enabled: true              # compare each burdened rate with GSA CALC ceiling rates (public, no key)
+  warn_above_percentile: 75  # our rate above this percentile of GSA small-business rates -> warn
+route:
+  max_prime_value_usd: 1500000   # above this, a firm with no past performance should subcontract
+scoring:
+  weights: {buyer_trust: 15, service_fit: 30, eligibility: 25, margin: 15, timeline: 15}
+  min_go_score: 50
+  min_days_to_prepare: 7     # IT service responses: a week is the practical minimum for a small team

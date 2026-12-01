@@ -1,0 +1,35 @@
+# Known buyers and official domains, used by the Buyer & Solicitation Verifier.
+# Any domain ending in an official_suffix counts as an official government/education domain.
+# Lookalikes (e.g. sam-gov.com, myflorida-marketplace.net) are flagged as critical.
+official_suffixes: [".gov", ".mil", ".edu", ".fl.us"]   # plain .us is open to anyone
+official_sources:            # notices found here count as "found on an official source"
+  - sam.gov
+  - api.sam.gov
+  - vendor.myfloridamarketplace.com
+  - myfloridamarketplace.com
+  - myflorida.com
+# Bid platforms that many Florida cities, counties and schools use to publish solicitations.
+procurement_platforms: [demandstar.com, bidnetdirect.com, bonfirehub.com, publicpurchase.com, opengov.com,
+                        procurement.opengov.com, ionwave.net, planetbids.com, myvendorlink.com, vendorlink.com,
+                        bidsync.com, periscopeholdings.com, questcdn.com, negometrix.com, jaggaer.com, ariba.com]
+buyers:
+  - {id: sam, name: "U.S. federal agency (SAM.gov notice)", sector: federal, official_domains: [sam.gov], aliases: ["department of", "agency", "u.s. army", "u.s. navy", "air force", "veterans affairs", "gsa", "general services administration", "homeland security", "dept of"]}
+  - {id: fl-state, name: "State of Florida agency", sector: state, official_domains: [myflorida.com, myfloridamarketplace.com, fl.gov, flgov.com, floridajobs.org, fdot.gov, myfloridalegal.com, floridahealth.gov, fldoe.org, flhsmv.gov, fdle.state.fl.us, dms.myflorida.com, floridadep.gov, myfwc.com, flrules.org, floridarevenue.com], aliases: ["department of revenue", "department of management services", "department of children and families", "agency for health care administration", "florida department", "state of florida", "florida agency", "(dms)", "(dcf)", "(rev)", "(fdot)", "(doh)", "(dla)"]}
+  - {id: tampa, name: "City of Tampa", sector: local, official_domains: [tampa.gov, tampagov.net], aliases: ["city of tampa"]}
+  - {id: hillsborough, name: "Hillsborough County BOCC", sector: local, official_domains: [hillsboroughcounty.org, hcfl.gov], aliases: ["hillsborough county"]}
+  - {id: hcps, name: "Hillsborough County Public Schools", sector: education, official_domains: [hillsboroughschools.org, sdhc.k12.fl.us], aliases: ["hillsborough county public schools", "school district of hillsborough"]}
+  - {id: pinellas, name: "Pinellas County", sector: local, official_domains: [pinellas.gov, pinellascounty.org], aliases: ["pinellas county"]}
+  - {id: pasco, name: "Pasco County", sector: local, official_domains: [pascocountyfl.net, mypasco.net], aliases: ["pasco county"]}
+  - {id: polk, name: "Polk County", sector: local, official_domains: [polk-county.net], aliases: ["polk county"]}
+  - {id: orange, name: "Orange County, FL", sector: local, official_domains: [ocfl.net], aliases: ["orange county"]}
+  - {id: miami-dade, name: "Miami-Dade County", sector: local, official_domains: [miamidade.gov], aliases: ["miami-dade", "miami dade"]}
+  - {id: st-pete, name: "City of St. Petersburg", sector: local, official_domains: [stpete.org], aliases: ["city of st. petersburg", "st. petersburg"]}
+  - {id: clearwater, name: "City of Clearwater", sector: local, official_domains: [myclearwater.com], aliases: ["city of clearwater"]}
+  - {id: hart, name: "Hillsborough Area Regional Transit (HART)", sector: local, official_domains: [gohart.org], aliases: ["hart", "hillsborough area regional transit"]}
+  - {id: tpa, name: "Hillsborough County Aviation Authority (Tampa International Airport)", sector: local, official_domains: [tampaairport.com], aliases: ["aviation authority", "tampa international airport"]}
+  - {id: port-tampa, name: "Port Tampa Bay", sector: local, official_domains: [porttb.com], aliases: ["port tampa bay"]}
+  - {id: usf, name: "University of South Florida", sector: education, official_domains: [usf.edu], aliases: ["university of south florida", "usf"]}
+  - {id: uf, name: "University of Florida", sector: education, official_domains: [ufl.edu], aliases: ["university of florida"]}
+  - {id: ucf, name: "University of Central Florida", sector: education, official_domains: [ucf.edu], aliases: ["university of central florida"]}
+  - {id: fsu, name: "Florida State University", sector: education, official_domains: [fsu.edu], aliases: ["florida state university"]}
+  - {id: hcc, name: "Hillsborough College", sector: education, official_domains: [hccfl.edu], aliases: ["hillsborough community college", "hillsborough college"]}

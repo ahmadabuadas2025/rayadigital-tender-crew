@@ -1,0 +1,70 @@
+# Opportunity search vocabulary. Edit freely: the Opportunities list re-scores itself.
+# Matching is case-insensitive on the title (and the description/snippet when there is one).
+# A match of 70 %+ means: the buyer wants IT services the company delivers (a family word plus a
+# service word, or a matching NAICS code), it is not a product purchase, and nothing blocks a new
+# small business (no clearance, no certification-only set-aside).
+
+# What the company sells, by family. Two or more families add points.
+families:
+  web: [website, web site, web design, web development, website redesign, wordpress, cms, content management, web portal, landing page, accessibility remediation, wcag]
+  ai_automation: [artificial intelligence, " ai ", "ai-", generative ai, genai, chatbot, chat bot, virtual agent, virtual assistant, machine learning, llm, large language, automation, rpa, robotic process, conversational, intelligent document, natural language]
+  data: [data engineering, data pipeline, data warehouse, data lake, etl, data integration, data analytics, analytics, dashboard, business intelligence, power bi, tableau, data management, data governance, data modernization, data migration, data science, big data, snowflake, databricks, reporting tool, data platform, open data]
+  cloud: [cloud, aws, azure, google cloud, devops, kubernetes, cloud migration, hosting, infrastructure as code, saas implementation]
+  software: [software development, application development, custom software, web application, mobile app, app development, application modernization, legacy modernization, api development, systems integration, software engineering, full stack, programming services]
+  crm_marketing: [crm, customer relationship, salesforce, appointment scheduling, scheduling system, case management system, sms, text messaging, mass notification, email marketing, digital marketing, social media management, reputation management, marketing automation]
+  consulting: [it consulting, technology consulting, digital transformation, it strategy, data strategy, technology assessment, it assessment, it modernization, business analysis, requirements gathering, it planning]
+  iot: [iot, internet of things, scada, telemetry, sensor data, smart city, smart building]
+  immersive: [virtual reality, augmented reality, " vr ", " ar/vr", immersive, simulation training, xr]
+priority_families: [web, ai_automation, data, crm_marketing]   # Raya Digital's strongest offers
+# The buyer wants work done, not a box shipped.
+service_words: [services, service, development, implementation, consulting, support, design, modernization, integration, maintenance, solution, solutions, build, redesign, migration, assessment, strategy, development of, professional services]
+# A product or licence purchase: the company is not a reseller.
+product_purchase: [license renewal, licence renewal, licenses, software licenses, subscription renewal, maintenance renewal, brand name, hardware, laptops, desktops, computers, servers, monitors, printers, toner, tablets, cell phones, radios, cabling, equipment purchase, network equipment, switches, firewall appliance]
+# Not IT services at all.
+off_topic: [construction, roofing, paving, asphalt, janitorial, custodial, landscaping, lawn, mowing, plumbing, hvac, elevator, demolition, dredging, fuel, food service, catering, uniforms, furniture, ammunition, aircraft parts, vessel, ship repair, vehicle, vehicles, tires, medical supplies, pharmaceutical, laboratory supplies, lumber, concrete, fencing, pest control, security guard, guard services, towing, moving services, printing services, legal services, audit services, actuarial, engineering design services for, surveying, environmental remediation, water treatment chemicals]
+# Hard barriers for a new firm with no clearance.
+barriers: [top secret, ts/sci, secret clearance, facility clearance, dd 254, dd-254, polygraph]
+# Set-asides. Total small business set-asides are the best target; certification-only set-asides
+# can only be pursued as a subcontractor to a certified prime.
+set_aside_good: [total small business, small business set-aside, partial small business, sba, local small business, slbe, sbe, small business enterprise]
+set_aside_certified_only: [8(a), "8a ", wosb, edwosb, women-owned, hubzone, sdvosb, service-disabled, vosb, veteran-owned]
+# Low-effort, high-value notices for a company with no past performance.
+early_stage: [sources sought, request for information, rfi, market research, presolicitation, pre-solicitation, industry day]
+# Florida and Tampa Bay boost.
+florida_words: [florida, " fl ", ", fl", tampa, hillsborough, pinellas, pasco, polk, orlando, jacksonville, miami, tallahassee, st. petersburg, clearwater, sarasota, lakeland]
+tampa_bay: [tampa, hillsborough, pinellas, pasco, st. petersburg, clearwater, brandon, plant city, temple terrace]
+
+# NAICS codes searched on SAM.gov (one request each). Keep this list short: SAM limits requests per day.
+naics:
+  "541511": Custom Computer Programming Services
+  "541512": Computer Systems Design Services
+  "541519": Other Computer Related Services
+  "518210": Computing Infrastructure, Data Processing, Web Hosting
+  "541611": Administrative and General Management Consulting
+  "541690": Other Scientific and Technical Consulting
+# Product and service codes (PSC) for IT services; a SAM notice with one of these prefixes gets points.
+psc_it_prefixes: [DA, DB, DD, DE, DF, DG, DH, DJ, DK, "R408", "R499", "R699", "U012"]
+# SAM notice types that are not open competitions.
+sam_skip_types: [Award Notice, Justification, Sale of Surplus Property, Intent to Bundle Requirements (DoD-Funded), Fair Opportunity / Limited Sources Justification]
+
+# Florida state bids (MyFloridaMarketPlace). Type ids: 3 Informational Notice, 4 ITB, 5 ITN, 6 RFP,
+# 8 RFI, 9 RSQ. Skipped: 1 Agency Decision, 2 Grants, 7 Public Meeting, 10 Single Source.
+florida_vbs_types: ["3", "4", "5", "6", "8", "9"]
+# UNSPSC commodity code prefixes that mean IT services or software.
+unspsc_it_prefixes: ["8111", "8116", "4323"]   # computer services, IT management, software
+
+# Web searches (Serper, Google results) for city, county, school, nonprofit and private RFPs that
+# are not on SAM.gov or MFMP. Only titles and snippets are read. Needs SERPER_API_KEY.
+web_queries:
+  - '"request for proposals" website redesign Florida city'
+  - '"request for proposals" website county Florida 2026'
+  - '"RFP" "data analytics" OR "dashboard" Florida county OR city'
+  - '"RFP" "artificial intelligence" OR chatbot city OR county Florida'
+  - '"request for proposals" CRM OR "customer relationship management" Florida'
+  - '"RFP" "website" "school district" Florida'
+  - '"RFQ" "web design" Tampa OR Hillsborough OR Pinellas'
+  - '"request for proposals" "website" nonprofit 2026'
+  - '"RFP" "data warehouse" OR "data integration" state agency 2026'
+  - '"request for proposals" Salesforce implementation 2026'
+  - 'site:demandstar.com website design Florida'
+  - 'site:bidnetdirect.com Florida "information technology" services'

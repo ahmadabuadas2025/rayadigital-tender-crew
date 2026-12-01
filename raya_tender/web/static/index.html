@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raya Digital Tender Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%230E6A55' stroke-width='3'/%3E%3Cpath d='M10 16l4 4 8-8' stroke='%230E6A55' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="12.5"/><path d="M13.5 20.5l4.2 4.2 8.8-9.2"/></svg>
+    <div>
+      <strong>Raya Digital Tender Desk</strong>
+      <span>US government and private IT-services bids · ADAM Data Services, LLC</span>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <button class="tab" data-view="opps" aria-current="page">Opportunities</button>
+    <button class="tab" data-view="relay">Agents</button>
+    <button class="tab" data-view="packages">Packages <b id="pending-count" class="count" hidden></b></button>
+    <button class="tab" data-view="partners">Partners</button>
+    <button class="tab" data-view="catalog">Services</button>
+  </nav>
+  <div id="llm" class="llm" title="Language model used for live runs"></div>
+</header>
+
+<main id="main">
+  <!-- ============ OPPORTUNITIES ============ -->
+  <section id="view-opps" class="view">
+    <div class="opp-wrap">
+      <header class="opp-head">
+        <div>
+          <h1>Opportunities</h1>
+          <p class="lede">Open requests for websites, AI and automation, data, cloud and software services: federal notices on SAM.gov, State of Florida bids, and city, county, school and private RFPs. Searching costs nothing. Run the crew only on the ones worth a bid.</p>
+        </div>
+        <div class="opp-controls">
+          <div class="seg win" role="radiogroup" aria-label="SAM.gov notices posted in">
+            <button role="radio" data-days="1" aria-checked="false">Last day</button>
+            <button role="radio" data-days="7" aria-checked="true">7 days</button>
+            <button role="radio" data-days="30" aria-checked="false">30 days</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="opp-ai" checked> Check matches with AI</label>
+          <label class="toggle"><input type="checkbox" id="opp-private" checked> Include local and private (web)</label>
+          <button id="find" class="primary">Find opportunities</button>
+        </div>
+      </header>
+      <div id="find-status" class="find-status" aria-live="polite"></div>
+      <div class="opp-filters">
+        <p id="opp-summary" class="muted"></p>
+        <div class="seg sector" role="radiogroup" aria-label="Buyer">
+          <button role="radio" data-sector="all" aria-checked="true">All</button>
+          <button role="radio" data-sector="federal" aria-checked="false">Federal</button>
+          <button role="radio" data-sector="state" aria-checked="false">State</button>
+          <button role="radio" data-sector="local" aria-checked="false">Local</button>
+          <button role="radio" data-sector="education" aria-checked="false">Education</button>
+          <button role="radio" data-sector="private" aria-checked="false">Private</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="opp-all"> Also show weaker matches</label>
+        <label class="toggle"><input type="checkbox" id="opp-hidden"> Show hidden</label>
+      </div>
+      <ol id="opps" class="opps"></ol>
+      <aside class="by-hand">
+        <h2>Also check by hand</h2>
+        <p class="muted">These need a login or do not allow automated reading. Most offer free email alerts.</p>
+        <ul>
+          <li><a href="https://subnet.sba.gov" target="_blank" rel="noopener noreferrer">SBA SubNet</a>: subcontracting opportunities posted by federal primes. The best way in without past performance.</li>
+          <li><a href="https://www.demandstar.com" target="_blank" rel="noopener noreferrer">DemandStar</a>: many Florida cities, counties and school districts (vendor 2570699 is registered; turn on agency alerts).</li>
+          <li><a href="https://www.tampa.gov/purchasing" target="_blank" rel="noopener noreferrer">City of Tampa Purchasing</a>, <a href="https://hcfl.gov/businesses/doing-business-with-hillsborough-county" target="_blank" rel="noopener noreferrer">Hillsborough County Procurement</a>, <a href="https://www.hillsboroughschools.org/procurement" target="_blank" rel="noopener noreferrer">Hillsborough County Public Schools</a>, <a href="https://www.usf.edu/business-finance/purchasing/" target="_blank" rel="noopener noreferrer">USF Procurement</a>.</li>
+          <li><a href="https://sam.gov/search/?index=opp&amp;sort=-modifiedDate&amp;sfm%5Bstatus%5D%5Bis_active%5D=true&amp;sfm%5Bnaics%5D%5B0%5D%5Bkey%5D=541511" target="_blank" rel="noopener noreferrer">SAM.gov search</a> (NAICS 541511): save a search there to get daily emails.</li>
+          <li><a href="https://www.apexaccelerators.us" target="_blank" rel="noopener noreferrer">APEX Accelerators</a>: free one-on-one help with SAM registration, bid reviews and meeting primes.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ RELAY ============ -->
+  <section id="view-relay" class="view" hidden>
+    <aside class="launch">
+      <h1>Run the crew on an opportunity</h1>
+      <p class="lede">Seven agents pass one solicitation along. Each one checks its part and stamps the file. Nothing is ever submitted: the last step is a package waiting for you.</p>
+
+      <fieldset class="files">
+        <legend>Notice in the inbox</legend>
+        <div id="inbox"></div>
+      </fieldset>
+
+      <button id="go" class="primary">Run the crew</button>
+      <p id="go-error" class="form-error" role="alert" hidden></p>
+
+      <div class="models">
+        <h2 class="minor">Language models, in fallback order</h2>
+        <ol id="chain" class="chain"></ol>
+        <button id="check-llm" class="ghost">Check models</button>
+        <p class="note">If one model hits its daily limit during a run, the crew retries that step on the next one. Checking sends one short request to each.</p>
+      </div>
+
+      <h2 class="minor">Recent runs</h2>
+      <ol id="runs" class="runs"></ol>
+    </aside>
+
+    <div class="stage">
+      <div class="dossier" id="dossier">
+        <div class="dossier-head">
+          <div>
+            <p class="dossier-label" id="dossier-label">No run yet</p>
+            <h2 id="dossier-title">Choose an opportunity and run the crew</h2>
+          </div>
+          <p id="dossier-status" class="dossier-status"></p>
+        </div>
+        <ol class="track" id="track"></ol>
+      </div>
+
+      <div class="panes">
+        <section class="pane inspector" aria-labelledby="insp-title">
+          <header><h3 id="insp-title">What the agent produced</h3><p id="insp-sub" class="muted">Select a desk to read its work.</p></header>
+          <div id="inspector" class="insp-body"><p class="empty">Each desk's structured output appears here once it finishes.</p></div>
+        </section>
+        <section class="pane feed" aria-labelledby="feed-title">
+          <header><h3 id="feed-title">Activity</h3><label class="toggle"><input type="checkbox" id="show-tools" checked> Show tool calls</label></header>
+          <ol id="feed" class="feed-list" aria-live="polite"></ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PACKAGES ============ -->
+  <section id="view-packages" class="view" hidden>
+    <aside class="pkg-list">
+      <div class="seg" role="tablist" aria-label="Package status">
+        <button role="tab" data-status="pending" aria-selected="true">Waiting</button>
+        <button role="tab" data-status="approved" aria-selected="false">Approved</button>
+        <button role="tab" data-status="rejected" aria-selected="false">Rejected</button>
+      </div>
+      <ul id="pkgs" class="pkgs"></ul>
+    </aside>
+    <article id="pkg" class="pkg">
+      <p class="empty big">Pick a package to read it and decide.</p>
+    </article>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section id="view-partners" class="view" hidden>
+    <div class="cat-wrap">
+      <header class="cat-head">
+        <h1>Teaming partners and buyers</h1>
+        <p class="lede">With no past performance, the fastest way into government work is as a subcontractor. These small businesses won federal IT-services contracts performed in the state over the last 12 months (USAspending.gov). Send them the capability statement; the agencies are the buyers to market to.</p>
+        <div class="opp-controls">
+          <label for="partner-state">State</label>
+          <input id="partner-state" class="state-in" value="FL" maxlength="2" size="3" autocomplete="off">
+          <button id="partners-refresh" class="primary">Load partners</button>
+        </div>
+        <p id="partners-status" class="muted" aria-live="polite"></p>
+      </header>
+      <div id="readiness" class="readiness"></div>
+      <div id="partners"></div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="view-catalog" class="view" hidden>
+    <div class="cat-wrap">
+      <header class="cat-head">
+        <h1>Services and rates</h1>
+        <p class="lede">The Capability Matcher searches these services; the Pricing Analyst uses the rate card. Try a requirement from a solicitation to see how it matches.</p>
+        <form id="cat-form" class="cat-search" role="search">
+          <label for="cat-q" class="sr">Requirement</label>
+          <input id="cat-q" placeholder="e.g. Redesign the county website to WCAG 2.1 AA and add an AI chatbot" autocomplete="off">
+          <button class="primary">Match</button>
+        </form>
+        <ol id="cat-results" class="cat-results"></ol>
+      </header>
+      <div id="cat-table"></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js" type="module"></script>
+</body>
+</html>

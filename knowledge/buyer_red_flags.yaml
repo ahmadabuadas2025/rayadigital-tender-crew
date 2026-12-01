@@ -1,0 +1,18 @@
+# Checks used by BuyerVerificationTool. severity critical -> stop.
+# Common scams aimed at new small government contractors: fake "SAM registration" fees, fake
+# purchase orders from look-alike .gov domains asking you to ship electronics on credit, and
+# brokers promising guaranteed contracts.
+free_email_domains: [gmail.com, hotmail.com, outlook.com, yahoo.com, live.com, icloud.com, aol.com, proton.me, protonmail.com, mail.com, yandex.com, gmx.com]
+flags:
+  - {id: RF-01, title: "Buyer contact uses a free email instead of an official domain", severity: high}
+  - {id: RF-02, title: "Asks for a fee to register, bid, get certified or receive documents (SAM.gov and SBA certifications are free)", severity: critical, patterns: ["registration fee", "sam registration fee", "renew your sam", "federal contractor registration", "processing fee", "bid fee", "certification fee", "vendor fee", "wire transfer", "gift card", "western union", "zelle", "upfront payment"]}
+  - {id: RF-03, title: "Notice cannot be found on the buyer's official source (SAM.gov, MFMP, the buyer's own site)", severity: high}
+  - {id: RF-04, title: "Domain looks like a real government domain but differs", severity: critical}
+  - {id: RF-05, title: "Deadline already passed or fewer than min_days_to_prepare days left", severity: medium}
+  - {id: RF-06, title: "Extreme urgency or pressure to act before seeing the solicitation", severity: high, patterns: ["within 24 hours", "within 48 hours", "act now", "sign immediately", "urgent purchase order", "before receiving the documents"]}
+  - {id: RF-07, title: "Asks for bank login, SSN, passport copies or signed blank forms before award", severity: critical, patterns: ["bank login", "social security number", "ssn", "passport copy", "signed blank", "blank form", "online banking"]}
+  - {id: RF-08, title: "Buyer not recognised and no official government or institutional domain", severity: high}
+  - {id: RF-09, title: "Requirement is written around one product brand (lock-in)", severity: medium, patterns: ["brand name only", "no substitutes", "brand-name or equal"]}
+  - {id: RF-10, title: "Intermediary promises a guaranteed award for a commission", severity: critical, patterns: ["guarantee the award", "guaranteed award", "guaranteed contract", "commission to secure", "success fee to", "pay to win"]}
+  - {id: RF-11, title: "Purchase order asking to ship goods on credit to a third-party address (known .gov impersonation scam)", severity: critical, patterns: ["ship to the following address", "ship the items on net 30", "deliver on net 30 terms to"]}
+trust_logic: "any critical -> suspicious/stop; 2+ high -> unverified/proceed_with_caution; official source + official domain + clean -> verified"

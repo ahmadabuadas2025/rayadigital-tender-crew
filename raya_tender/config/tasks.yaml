@@ -1,0 +1,109 @@
+# The 7 tasks. One crew run per opportunity.
+# Inputs: {tender_json} {today} {company} {min_days} {source_hint}
+# context lists which earlier tasks feed each task.
+
+scout_task:
+  agent: scout
+  output: Tender
+  context: []
+  description: >
+    Today is {today}. Capture one opportunity as a structured record.
+
+    Starting material (from the inbox file or the opportunity search):
+    {tender_json}
+
+    {source_hint}
+    Fill every field of the Tender schema from the source only. buyer_type is federal (SAM.gov, US agencies),
+    state (State of Florida or another state's agencies), local (city, county, authority), education (school
+    district, college, university) or private. Put each distinct requirement or task of the scope in
+    requested_items, one entry each, in the source's words (keep it short). Copy notice_type, set_aside, NAICS
+    and PSC codes exactly. Leave raw_text_excerpt as an empty string: the system fills it from the original file.
+    Keep the answer short: JSON only, no commentary. Dates are YYYY-MM-DD. Unknown fields are null.
+  expected_output: A single Tender record (JSON) with source and source_url recorded.
+
+verify_task:
+  agent: verifier
+  output: BuyerVerification
+  context: [scout_task]
+  description: >
+    Today is {today}. Verify the buyer and the notice from the scout's record. First call buyer_verification
+    with buyer_name, contact_email, url (source_url), tender_ref, deadline (submission_deadline), source and
+    text (raw_text_excerpt). Its red flags and trust level are the floor: you may add red flags with evidence
+    but never remove one or raise the trust level. Any critical red flag means trust_level "suspicious" and
+    recommendation "stop". The deadline must be at least {min_days} days away.
+    Note about the input: {source_hint}
+  expected_output: A BuyerVerification record (JSON) with evidence for the verdict.
+
+match_task:
+  agent: matcher
+  output: FitReport
+  context: [scout_task]
+  description: >
+    For every requested item in the scout's record, call service_search with the requirement wording and choose
+    the best service. Rules: score below 45 means match_level "none" and no service id; "full" only when the
+    score is 70+ and there are no gaps. delivery is in_house, bench (the service's delivery is bench: needs a
+    letter of commitment), teaming_partner (part of the work is outside the company: hardware, licences,
+    cabling, SOC, ERP, cleared staff) or none. Use only service ids returned by the tool. coverage_percent is the
+    share of lines with full or partial match. Write a one-sentence approach per line, and list
+    questions_for_team.
+  expected_output: A FitReport (JSON) with one LineMatch per requested item.
+
+compliance_task:
+  agent: compliance
+  output: ComplianceReport
+  context: [scout_task, match_task]
+  description: >
+    Decide the bidder route. Company facts: {company}. Read the full profile with company_profile.
+    Routes: NOT_ELIGIBLE for award notices, justifications, intents to award and sole-source notices (not a
+    competition); SUBCONTRACTOR when the set-aside needs a certification the company lacks (8(a), WOSB, HUBZone,
+    SDVOSB, VOSB), when cleared staff are required, or when the contract is too large for a firm with no past
+    performance; PRIME_WITH_SUB when a teaming partner must cover part of the scope; otherwise PRIME (including
+    every Sources Sought and RFI). Call compliance_checklist with sector, route, florida, set_aside_program,
+    small_business_set_aside, dod and the tender text. Turn every applicable rule into a Requirement: status met
+    only when the profile proves it, not_met when the profile proves it is missing, otherwise unknown. Add each
+    tender condition as TENDER-<n>. Write set_aside_eligibility and an honest past_performance_strategy (the
+    company has no past performance; never present website portfolio items as past performance). Keep [VERIFY].
+  expected_output: A ComplianceReport (JSON).
+
+pricing_task:
+  agent: pricing
+  output: PriceQuote
+  context: [scout_task, match_task, compliance_task]
+  description: >
+    Call pricing_calculator exactly once. lines: for each matched service, labor lines with service_id,
+    labor_category (use the categories in the service's default_staffing from service_search) and hours sized to
+    the scope (start from the default staffing; scale up for a larger scope or a longer period of performance).
+    For a small private buyer that only needs a website or an AI receptionist, use package lines instead
+    (package_id RD-PKG-WEB or RD-PKG-AI, months 12). Set trips (out-of-state trips), local_trips (Tampa Bay
+    visits), hosting_months, sector (the tender's buyer_type), route (from the compliance report) and tender_ref.
+    Return the tool's "quote" object unchanged. Do not change, round or invent any number.
+  expected_output: The PriceQuote (JSON) exactly as returned by pricing_calculator.
+
+proposal_task:
+  agent: writer
+  output: ProposalDraft
+  context: [scout_task, match_task, compliance_task, pricing_task]
+  description: >
+    Draft the response using proposal_template for cover_letter, technical_proposal, financial_proposal,
+    compliance_matrix and capability_statement, and company_profile for facts. Any profile value containing
+    [FILL] becomes [PLACEHOLDER: what is needed]. Price proposal: copy every number from the PriceQuote exactly,
+    formatted like 12,345.67; if a line is NEEDS_RATE write [PLACEHOLDER: rate needed] instead of a price. Do not
+    write any other money amount anywhere. Past performance: state plainly that the company has none, give key
+    personnel experience, and (federal) ask for a neutral rating under FAR 15.305(a)(2)(iv). Compliance matrix:
+    one row per requirement and per applicable compliance rule. Put the one-page capability statement in
+    capability_statement_md. List every placeholder you left in placeholders and every document to attach in
+    attachments_needed.
+  expected_output: A ProposalDraft (JSON) with five markdown documents.
+
+review_task:
+  agent: manager
+  output: GoNoGoMemo
+  context: [scout_task, verify_task, match_task, compliance_task, pricing_task, proposal_task]
+  description: >
+    Review the whole package. Score with weights buyer_trust 15, service_fit 30, eligibility 25, margin 15,
+    timeline 15 (scorecard keys exactly these). Rules: suspicious buyer -> NO_GO; route NOT_ELIGIBLE -> NO_GO;
+    a missing labor rate or rates still estimated -> at best GO_WITH_CONDITIONS; score < 50 -> NO_GO. Check that
+    every price in the price proposal equals the PriceQuote (list mismatches in consistency_errors), that every
+    requirement has an answer, and that nothing was invented. Give the deadline summary and the manual next
+    steps (registrations to finish, documents to download, questions to send; the system never submits).
+  expected_output: A GoNoGoMemo (JSON).

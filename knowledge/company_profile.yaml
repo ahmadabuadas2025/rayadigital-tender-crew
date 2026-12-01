@@ -1,0 +1,121 @@
+# Company profile: Raya Digital, a brand of ADAM Data Services, LLC (Tampa, Florida).
+# Facts come from the company documents (Sunbiz annual report 2025, City of Tampa SLBE application
+# Feb 2025, Company Profile) and the two websites (rayadigital.org, adam-data-services-v2.netlify.app).
+# [FILL] = unknown, must be completed by a person. [VERIFY] = stated somewhere but must be confirmed.
+# Fields listed under sensitive_fields are never returned by CompanyProfileTool (never sent to a model).
+# Never put the FEIN, bank details or ID numbers in this file: it is committed to git.
+sensitive_fields: [company.bank_for_payments]
+
+company:
+  legal_name: "ADAM Data Services, LLC"          # bids and SAM registration must use this exact name
+  brand_name: "Raya Digital"
+  brand_status: "[VERIFY] Raya Digital is a brand of ADAM Data Services, LLC. Register it as a fictitious name (DBA) on Sunbiz before bidding under that name, or bid as ADAM Data Services, LLC."
+  entity_type: "Florida limited liability company"
+  state_of_formation: "Florida"
+  florida_document_number: "L22000451077"        # public on Sunbiz
+  formed: "2022-11-07"
+  sunbiz_status: "[VERIFY] 2025 annual report filed 2025-02-06; confirm the 2026 annual report was filed (due May 1) so the LLC is Active"
+  principal_address: "4422 Rachel Falls Dr, Tampa, FL 33610"   # [VERIFY] the Tampa SLBE application says 4499; Sunbiz says 4422
+  county: "Hillsborough"
+  manager: "Ahmad Abuadas (Manager, 100% owner)"
+  ownership: "100% owned by Ahmad Abuadas"
+  website: "https://rayadigital.org"
+  other_website: "https://adam-data-services-v2.netlify.app"
+  contact_name: "Raaya Shanawany"
+  contact_title: "Project Manager"
+  contact_email: "rayadigital2027@gmail.com"     # [VERIFY] use a company-domain email for government bids
+  contact_phone: "+1 813-761-1927"
+  alt_contact_name: "Ahmad Abuadas"
+  alt_contact_title: "Founder and Technical Lead"
+  alt_contact_email: "sales@adamdataservices.org"
+  alt_contact_phone: "+1 850-449-9890"
+  signatory_name: "Ahmad Abuadas"
+  signatory_title: "Manager"
+  hours: "Monday-Friday 8:00 AM - 4:00 PM ET"
+  service_area: "Based in Tampa, FL; remote delivery nationwide"
+  employees: 0                                   # Tampa application Feb 2025: 0 full-time, 0 part-time
+  staffing_model: "Hires on demand: W-2 or 1099 specialists per contract, plus a bench of named experts"
+  annual_receipts_usd: 0                         # 2022-2024: $0 (Tampa application)
+  past_performance: []                           # none yet. Never invent. Add real contracts here as they happen.
+  bank_for_payments: "[FILL]"
+
+  # US government registrations. Fill as they are completed.
+  registrations:
+    sam_status: "[FILL] active | in_progress | none"     # SAM.gov entity registration (free at sam.gov)
+    uei: "[FILL]"                                        # Unique Entity ID from SAM.gov
+    cage_code: "[FILL]"
+    sam_expires: "[FILL]"
+    small_business_self_certified: "[FILL] yes once SAM reps and certs are done"
+    mfmp_vendor: "[FILL] yes | no"                       # MyFloridaMarketPlace (State of Florida)
+    florida_substitute_w9: "[FILL] yes | no"             # flvendor.myfloridacfo.com
+    e_verify: "[FILL] yes | no"                          # required for Florida public contracts (F.S. 448.095)
+    demandstar_vendor_number: "2570699"                  # from the Tampa application
+    tampa_slbe: "[VERIFY] application 2082841 submitted 2025-02-17; certification status unknown"
+    hillsborough_sbe: "[FILL] yes | no"
+    local_business_tax_receipt: "[VERIFY] on file; confirm it is current (renews each Oct 1)"
+    hubzone: "[FILL] check the 33610 address on the SBA HUBZone map, then apply if it qualifies"
+    gsa_schedule: "none"
+  certifications_held: []      # e.g. SBA HUBZone, Tampa SLBE. Only real, issued ones.
+  certifications_not_eligible:
+    - "WOSB/EDWOSB: the LLC is 100% male-owned"
+    - "8(a): not certified; eligibility needs an SBA review [VERIFY]"
+    - "SDVOSB/VOSB: no veteran ownership on file"
+  insurance:
+    general_liability: "[FILL] carrier and limits"
+    professional_liability_eo: "[FILL]"
+    cyber_liability: "[FILL]"
+    workers_comp: "[FILL] or exemption"
+  codes:
+    nigp: ["920 - Data processing, computer, programming and software services"]
+    naics_primary: "541511"
+    naics: ["541511", "541512", "541519", "518210", "541611", "541613", "541690", "611420"]
+    unspsc_families: ["8111 Computer services", "4323 Software", "8114 Manufacturing/IT support", "8014 Marketing and distribution"]
+
+  # People. Bench people need a signed letter of commitment before their resume goes into a bid.
+  key_personnel:
+    - name: "Ahmad Abuadas"
+      role: "Founder, Technical Lead"
+      years: 13
+      summary: "IT, IoT and data engineering for global organizations including Citi, Johnson & Johnson and the TATA Group."
+      commitment: "owner"
+    - name: "Raaya Shanawany"
+      role: "Project Manager"
+      years: 7
+      summary: "Project leadership, Scrum Master and HR management."
+      commitment: "owner team"
+    - name: "Joe Jamjom"
+      role: "Salesforce Architect (bench)"
+      years: 10
+      summary: "Salesforce architect and application engineer; Slalom, Google, Omnix IT Consulting."
+      commitment: "[FILL] letter of commitment needed"
+    - name: "Aaron Shahriari"
+      role: "Software Engineer and Data Analyst (bench)"
+      years: 5
+      summary: "Software engineering and data analysis; Brundage Group, Golden Heron Inc., Citi (big data developer)."
+      commitment: "[FILL] letter of commitment needed"
+
+  core_capabilities:
+    - "Website design and development, hosting and unlimited maintenance (Raya Digital)"
+    - "AI receptionist: 24/7 voice and chat agents, missed-call text-back"
+    - "CRM, appointment booking, SMS (A2P 10DLC) and email marketing automation"
+    - "Data engineering and big data pipelines (AWS, Snowflake, Spark, Kafka, Airflow, dbt)"
+    - "Business intelligence and dashboards (Power BI, Tableau)"
+    - "Data science, machine learning and generative AI agents (Python, TensorFlow, PyTorch, OpenAI, Bedrock, LangChain)"
+    - "Cloud solutions (AWS, Azure, GCP, Kubernetes, Terraform, Docker)"
+    - "IoT and control-system data integration (MQTT, OPC-UA, PLC, HMI)"
+    - "Salesforce implementation (bench)"
+    - "VR and immersive training (Unity, Three.js, WebXR)"
+  differentiators:
+    - "Founder with 13 years of enterprise data engineering at Citi, J&J and TATA"
+    - "Small, Tampa-based team: one accountable lead, fast start, low overhead rates"
+    - "Build-first model for small buyers: the client pays after the website is built"
+    - "Modern AI and automation stack delivered remotely nationwide"
+  # Projects shown on the website have no named client or contract on file. They are NOT past
+  # performance and must never be cited as such unless a real client reference is added above.
+  website_portfolio_unverified:
+    - "Agentic AI and LLM workflow automation"
+    - "AI-powered analytics suite"
+    - "Cloud data platform and pipeline"
+    - "Data processing pipelines (Kafka, Spark)"
+    - "VR career simulation for schools"
+  teaming_partners: []          # [FILL] primes or subs with signed teaming agreements
